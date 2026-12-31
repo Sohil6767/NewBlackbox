@@ -2,15 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
 
-    
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="29" />
-
 
     <application
         android:name=".app.App"
@@ -23,6 +20,7 @@
         android:theme="@style/Theme.BlackBox"
         android:enableOnBackInvokedCallback="true"
         tools:targetApi="n">
+
         <activity
             android:name=".view.fake.FollowMyLocationOverlay"
             android:exported="false" />
@@ -32,11 +30,10 @@
             android:name=".view.main.WelcomeActivity"
             android:exported="true"
             android:launchMode="singleTop"
+            android:excludeFromRecents="true"
             android:theme="@style/WelcomeTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
         <activity android:name=".view.list.ListActivity" />
@@ -46,11 +43,24 @@
             android:name=".view.main.ShortcutActivity"
             android:excludeFromRecents="true"
             android:exported="true" />
-        <activity android:name=".view.main.MainActivity"
+        <activity
+            android:name=".view.main.MainActivity"
+            android:excludeFromRecents="true"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".view.main.StealthTileService"
+            android:exported="true"
+            android:label="Sync"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
     </application>
 </manifest>
